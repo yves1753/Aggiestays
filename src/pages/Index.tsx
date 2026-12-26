@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ApartmentCard } from "@/components/ApartmentCard";
-import { LOCATIONS, APARTMENTS, buildWhatsAppLink } from "@/data/apartments";
+import { LOCATIONS, APARTMENTS } from "@/data/apartments";
 import heroImg from "@/assets/hero-exterior.webp";
 import { Star, ShieldCheck, Wifi, Waves } from "lucide-react";
 
@@ -34,9 +34,9 @@ export default function Index() {
               <Link to="/apartments" className="bg-gold text-gold-foreground px-8 py-3.5 rounded-full font-semibold hover:opacity-90 transition shadow-luxe">
                 View Apartments
               </Link>
-              <a href={buildWhatsAppLink({})} target="_blank" rel="noreferrer" className="bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/30 backdrop-blur px-8 py-3.5 rounded-full font-semibold hover:bg-primary-foreground/20 transition">
+              <Link to="/checkout" className="bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/30 backdrop-blur px-8 py-3.5 rounded-full font-semibold hover:bg-primary-foreground/20 transition">
                 Book Now
-              </a>
+              </Link>
             </div>
           </div>
         </div>

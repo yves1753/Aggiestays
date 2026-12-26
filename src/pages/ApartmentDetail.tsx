@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { APARTMENTS, buildWhatsAppLink } from "@/data/apartments";
@@ -37,14 +37,16 @@ function buildPhotoGroups(photos: string[], hasPool: boolean): PhotoGroup[] {
     .map((title) => ({ title, photos: grouped.get(title)! }));
 }
 
-function ApartmentBookingForm({ apartment, location }: { apartment: string; location: string }) {
+function ApartmentBookingForm({ id, apartment, location }: { id: string; apartment: string; location: string }) {
+  const navigate = useNavigate();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    window.open(buildWhatsAppLink({ checkIn, checkOut, guests, apartment, location }), "_blank");
+    const query = new URLSearchParams({ checkIn, checkOut, guests });
+    navigate(`/checkout/${id}?${query.toString()}`);
   };
 
   return (
@@ -68,8 +70,16 @@ function ApartmentBookingForm({ apartment, location }: { apartment: string; loca
         </select>
       </div>
       <button type="submit" className="w-full inline-flex items-center justify-center gap-2 bg-gold text-gold-foreground px-4 py-3 rounded-full text-sm font-semibold hover:opacity-90 transition">
-        Book on WhatsApp
+        Continue to payment
       </button>
+      <a
+        href={buildWhatsAppLink({ checkIn, checkOut, guests, apartment, location })}
+        target="_blank"
+        rel="noreferrer"
+        className="block text-center text-xs text-muted-foreground hover:text-gold transition"
+      >
+        Or message us on WhatsApp
+      </a>
     </form>
   );
 }
@@ -245,11 +255,11 @@ export default function ApartmentDetail() {
             <div className="lg:sticky lg:top-24 bg-card border border-border/60 rounded-2xl p-6 shadow-luxe">
               <div className="font-display text-xl font-bold">Reserve this apartment</div>
               <p className="text-sm text-muted-foreground mt-2">
-                Pick your dates and we'll confirm availability via WhatsApp within minutes.
+                Pick your dates, then pay by card (USD), mobile money (TZS), or request cash confirmation.
               </p>
-              <ApartmentBookingForm apartment={apt.name} location={apt.location} />
+              <ApartmentBookingForm id={apt.id} apartment={apt.name} location={apt.location} />
               <div className="mt-5 pt-5 border-t border-border/60 text-xs text-muted-foreground space-y-1.5">
-                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-gold" /> Instant confirmation</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-gold" /> Visa, Mastercard, mobile money, or cash</div>
                 <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-gold" /> No booking fees</div>
                 <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-gold" /> Long stays welcome (28+ days)</div>
               </div>

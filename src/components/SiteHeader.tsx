@@ -36,14 +36,12 @@ export function SiteHeader() {
             </NavLink>
           ))}
         </nav>
-        <a
-          href="https://wa.me/255754255552"
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to="/checkout"
           className="hidden sm:inline-flex items-center gap-2 bg-gold text-gold-foreground px-5 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition"
         >
           Book Now
-        </a>
+        </Link>
       </div>
     </header>
   );

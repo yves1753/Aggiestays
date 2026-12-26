@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Wifi, Snowflake, Waves, BedDouble, MapPin } from "lucide-react";
-import { type Apartment, buildWhatsAppLink } from "@/data/apartments";
+import { type Apartment } from "@/data/apartments";
 
 export function ApartmentCard({ apt }: { apt: Apartment }) {
   const detailHref = `/apartments/${apt.id}`;
@@ -26,19 +26,42 @@ export function ApartmentCard({ apt }: { apt: Apartment }) {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent pointer-events-none" />
       </Link>
+
       <div className="p-6">
         <Link to={detailHref} className="block">
-          <h3 className="font-display text-xl font-bold text-foreground hover:text-gold transition-colors">{apt.name}</h3>
+          <h3 className="font-display text-xl font-bold text-foreground hover:text-gold transition-colors">
+            {apt.name}
+          </h3>
         </Link>
-        <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{apt.description}</p>
+
+        <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+          {apt.description}
+        </p>
+
         <div className="flex flex-wrap gap-3 mt-5 text-xs text-foreground/70">
-          <span className="inline-flex items-center gap-1.5"><BedDouble className="w-4 h-4 text-gold" />{apt.bedrooms} BR</span>
-          <span className="inline-flex items-center gap-1.5"><Wifi className="w-4 h-4 text-gold" />WiFi</span>
-          <span className="inline-flex items-center gap-1.5"><Snowflake className="w-4 h-4 text-gold" />AC</span>
+          <span className="inline-flex items-center gap-1.5">
+            <BedDouble className="w-4 h-4 text-gold" />
+            {apt.bedrooms} BR
+          </span>
+
+          <span className="inline-flex items-center gap-1.5">
+            <Wifi className="w-4 h-4 text-gold" />
+            WiFi
+          </span>
+
+          <span className="inline-flex items-center gap-1.5">
+            <Snowflake className="w-4 h-4 text-gold" />
+            AC
+          </span>
+
           {apt.hasPool && (
-            <span className="inline-flex items-center gap-1.5"><Waves className="w-4 h-4 text-gold" />Pool</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Waves className="w-4 h-4 text-gold" />
+              Pool
+            </span>
           )}
         </div>
+
         <div className="mt-6 flex flex-col gap-2">
           <Link
             to={detailHref}
@@ -46,14 +69,13 @@ export function ApartmentCard({ apt }: { apt: Apartment }) {
           >
             View details & amenities
           </Link>
-          <a
-            href={buildWhatsAppLink({ apartment: apt.name, location: apt.location })}
-            target="_blank"
-            rel="noreferrer"
+
+          <Link
+            to={`/checkout/${apt.id}`}
             className="w-full inline-flex items-center justify-center gap-2 bg-gold text-gold-foreground px-4 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition"
           >
-            Book on WhatsApp
-          </a>
+            Book now
+          </Link>
         </div>
       </div>
     </article>

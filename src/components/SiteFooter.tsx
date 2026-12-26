@@ -8,7 +8,7 @@ export function SiteFooter() {
           <div className="font-display text-2xl font-bold mb-3">Aggiestays</div>
           <p className="text-primary-foreground/70 max-w-sm text-sm leading-relaxed">
             Premium fully-furnished apartments across Dar es Salaam and Moshi.
-            Book instantly via WhatsApp — keys ready when you arrive.
+            Book with Visa, Mastercard, mobile money, or cash — keys ready when you arrive.
           </p>
         </div>
         <div>
@@ -18,6 +18,8 @@ export function SiteFooter() {
             <li><Link to="/apartments" className="hover:text-gold">Apartments</Link></li>
             <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
             <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
+            <li><Link to="/checkout" className="hover:text-gold">Checkout</Link></li>
+            <li><Link to="/admin" className="hover:text-gold">Manage bookings</Link></li>
           </ul>
         </div>
         <div>

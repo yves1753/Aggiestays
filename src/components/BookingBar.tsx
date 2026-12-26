@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { buildWhatsAppLink } from "@/data/apartments";
+import { useNavigate } from "react-router-dom";
 
 export function BookingBar() {
+  const navigate = useNavigate();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    window.open(buildWhatsAppLink({ checkIn, checkOut, guests }), "_blank");
+    const query = new URLSearchParams({ checkIn, checkOut, guests });
+    navigate(`/checkout?${query.toString()}`);
   };
 
   return (
