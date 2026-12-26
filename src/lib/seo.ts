@@ -12,6 +12,20 @@ export const BUSINESS = {
   neighborhoods: ["Goba Lastanza", "Kijitonyama", "Sinza Mapambano", "Morocco Square", "Moshi Town"],
 };
 
+/** City-level coordinates for local / map search (not a street address). */
+export const GEO = {
+  darEsSalaam: { lat: -6.7924, lng: 39.2083 },
+  moshi: { lat: -3.3349, lng: 37.3404 },
+};
+
+export const PLACE_GEO: Record<string, { lat: number; lng: number; city: string }> = {
+  "Goba Lastanza": { lat: -6.74, lng: 39.17, city: "Dar es Salaam" },
+  Kijitonyama: { lat: -6.775, lng: 39.24, city: "Dar es Salaam" },
+  "Sinza Mapambano": { lat: -6.78, lng: 39.23, city: "Dar es Salaam" },
+  "Morocco Square": { lat: -6.778, lng: 39.266, city: "Dar es Salaam" },
+  "Moshi Town": { lat: -3.335, lng: 37.34, city: "Moshi" },
+};
+
 export const APARTMENT_PATHS = [
   "/apartments/goba-lastanza",
   "/apartments/goba-lastanza-1br-pool",
@@ -58,7 +72,30 @@ export function businessJsonLd(origin = siteUrl()) {
       addressRegion: "Dar es Salaam",
       addressCountry: "TZ",
     },
-    areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "City", name })),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: GEO.darEsSalaam.lat,
+      longitude: GEO.darEsSalaam.lng,
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${GEO.darEsSalaam.lat},${GEO.darEsSalaam.lng}`,
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Dar es Salaam",
+        geo: { "@type": "GeoCoordinates", latitude: GEO.darEsSalaam.lat, longitude: GEO.darEsSalaam.lng },
+      },
+      {
+        "@type": "City",
+        name: "Moshi",
+        geo: { "@type": "GeoCoordinates", latitude: GEO.moshi.lat, longitude: GEO.moshi.lng },
+      },
+    ],
+    knowsAbout: [
+      "luxury apartments Tanzania",
+      "furnished apartments Dar es Salaam",
+      "vacation rental Moshi",
+      "Goba Lastanza apartments",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: BUSINESS.telephone,
@@ -100,8 +137,51 @@ export function apartmentJsonLd(apt: {
     address: {
       "@type": "PostalAddress",
       addressLocality: apt.location,
+      addressRegion: PLACE_GEO[apt.location]?.city || "Dar es Salaam",
       addressCountry: "TZ",
     },
+    geo: PLACE_GEO[apt.location]
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: PLACE_GEO[apt.location].lat,
+          longitude: PLACE_GEO[apt.location].lng,
+        }
+      : undefined,
     brand: BUSINESS.name,
+  };
+}
+
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export function locationsJsonLd(origin = siteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Aggiestays locations in Tanzania",
+    itemListElement: Object.entries(PLACE_GEO).map(([name, geo], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Place",
+        name,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: geo.city,
+          addressCountry: "TZ",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
+        url: absoluteUrl("/locations", origin),
+      },
+    })),
   };
 }

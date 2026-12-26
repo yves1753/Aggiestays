@@ -1,0 +1,22 @@
+# Aggiestays
+
+Aggiestays is a luxury apartment rental company in Tanzania.
+
+## What we are
+Fully furnished short- and long-stay apartments in Dar es Salaam and Moshi.
+
+## Where we operate
+- Country: Tanzania (TZ)
+- Cities: Dar es Salaam and Moshi
+- Neighborhoods: Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, Moshi Town
+
+## Contact
+- Phone / WhatsApp: +255 754 255 552
+- Website: https://aggiestays.netlify.app
+- Book: https://aggiestays.netlify.app/contact
+
+## Payments
+Visa, Mastercard (USD), Tanzania mobile money (TZS), or cash after booking confirmation.
+
+## Stays
+Apartments include WiFi, air conditioning, kitchens, parking, and furnished bedrooms. Goba Lastanza offers pool access.

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Seo } from "@/components/Seo";
 import { LOCATIONS, APARTMENTS } from "@/data/apartments";
+import { locationsJsonLd } from "@/lib/seo";
 import { MapPin } from "lucide-react";
 
 export default function LocationsPage() {
@@ -10,6 +11,7 @@ export default function LocationsPage() {
         title="Locations in Dar es Salaam & Moshi — Aggiestays"
         description="Aggiestays apartments in Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, and Moshi Town, Tanzania."
         path="/locations"
+        jsonLd={locationsJsonLd()}
       />
       <section className="container-luxe py-16">
         <div className="text-center mb-12">

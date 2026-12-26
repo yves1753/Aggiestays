@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { absoluteUrl, businessJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
+import { absoluteUrl, businessJsonLd, GEO, siteUrl, websiteJsonLd } from "@/lib/seo";
 
 export function Seo({
   title,
@@ -31,6 +31,8 @@ export function Seo({
       <meta name="author" content="Aggiestays" />
       <meta name="geo.region" content="TZ" />
       <meta name="geo.placename" content="Dar es Salaam, Moshi" />
+      <meta name="geo.position" content={`${GEO.darEsSalaam.lat};${GEO.darEsSalaam.lng}`} />
+      <meta name="ICBM" content={`${GEO.darEsSalaam.lat}, ${GEO.darEsSalaam.lng}`} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Aggiestays" />
       <meta property="og:locale" content="en_US" />

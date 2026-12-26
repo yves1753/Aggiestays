@@ -2,14 +2,9 @@ import { useState } from "react";
 import { Seo } from "@/components/Seo";
 import { useNavigate } from "react-router-dom";
 import { buildWhatsAppLink, APARTMENTS } from "@/data/apartments";
+import { FAQS } from "@/data/faqs";
+import { faqJsonLd } from "@/lib/seo";
 import { MessageCircle, Phone, MapPin } from "lucide-react";
-
-const FAQS = [
-  { q: "How do I book and pay?", a: "Choose Visa or Mastercard (USD), Tanzania mobile money (TZS), or cash. Cash bookings are confirmed before your stay; you pay at check-in after confirmation." },
-  { q: "What's included in the price?", a: "Fully furnished apartment, WiFi, AC in all rooms, kitchen with cookware, washing machine, TV, and parking. Goba Lastanza includes pool access." },
-  { q: "What is the minimum stay?", a: "We accept 1-night stays and longer. Discounts apply for weekly and monthly bookings — ask on WhatsApp." },
-  { q: "Are pets and parties allowed?", a: "Quiet enjoyment is required. No parties. Pets only by prior arrangement." },
-];
 
 export default function ContactPage() {
   const navigate = useNavigate();
@@ -47,6 +42,7 @@ export default function ContactPage() {
         title="Contact Aggiestays — Dar es Salaam & Moshi"
         description="Contact Aggiestays in Dar es Salaam and Moshi. WhatsApp and phone +255 754 255 552. Book fully furnished apartments in Tanzania."
         path="/contact"
+        jsonLd={faqJsonLd(FAQS)}
       />
       <section className="container-luxe py-16 grid gap-12 lg:grid-cols-2">
         <div>

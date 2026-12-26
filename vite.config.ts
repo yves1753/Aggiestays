@@ -38,7 +38,7 @@ function seoFilesPlugin() {
       );
       fs.writeFileSync(
         path.join(dist, "robots.txt"),
-        `User-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /admin\nDisallow: /booking\n\nSitemap: ${site}/sitemap.xml\n`,
+        `User-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /admin\nDisallow: /booking\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
       );
     },
   };
