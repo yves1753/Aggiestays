@@ -50,3 +50,21 @@ npm run dev
 ```
 
 Do not commit real keys. `.env` is gitignored.
+
+## 4. Live site (Netlify)
+
+The website is static. Payments run as a Netlify Function.
+
+1. Open **Netlify → Site configuration → Environment variables**.
+2. Add:
+
+```
+STRIPE_SECRET_KEY=sk_test_...
+FLW_SECRET_KEY=FLWSECK_TEST-...
+ADMIN_KEY=change-me
+CLIENT_URL=https://your-site.netlify.app
+```
+
+3. Trigger a new deploy after saving variables.
+
+Until those variables exist on Netlify, checkout will warn that card/mobile money is not live. Local `npm run dev` already reads keys from `.env`.

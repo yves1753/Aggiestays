@@ -54,11 +54,11 @@ function ApartmentBookingForm({ id, apartment, location }: { id: string; apartme
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col">
           <label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">Check-in</label>
-          <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="bg-transparent border-b border-border py-1.5 text-sm font-medium focus:outline-none focus:border-gold" />
+          <input required type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="bg-transparent border-b border-border py-1.5 text-sm font-medium focus:outline-none focus:border-gold" />
         </div>
         <div className="flex flex-col">
           <label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">Check-out</label>
-          <input type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="bg-transparent border-b border-border py-1.5 text-sm font-medium focus:outline-none focus:border-gold" />
+          <input required type="date" min={checkIn || undefined} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="bg-transparent border-b border-border py-1.5 text-sm font-medium focus:outline-none focus:border-gold" />
         </div>
       </div>
       <div className="flex flex-col">

@@ -3,7 +3,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.join(__dirname, "data");
+const serverless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const dataDir = serverless ? "/tmp/aggiestays" : path.join(__dirname, "data");
 const filePath = path.join(dataDir, "bookings.json");
 
 function ensureStore() {

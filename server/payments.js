@@ -10,11 +10,11 @@ function stripeClient() {
 }
 
 export function stripeConfigured() {
-  return Boolean(process.env.STRIPE_SECRET_KEY);
+  return Boolean(process.env.STRIPE_SECRET_KEY?.trim());
 }
 
 export function flutterwaveConfigured() {
-  return Boolean(process.env.FLW_SECRET_KEY);
+  return Boolean(process.env.FLW_SECRET_KEY?.trim());
 }
 
 export async function createStripeCheckoutSession({ booking, quote, successUrl, cancelUrl }) {
@@ -30,7 +30,14 @@ export async function createStripeCheckoutSession({ booking, quote, successUrl, 
     client_reference_id: booking.id,
     success_url: successUrl,
     cancel_url: cancelUrl,
-    metadata: { bookingId: booking.id },
+    metadata: {
+      bookingId: booking.id,
+      apartmentId: booking.apartmentId || "",
+      apartmentName: quote.apartmentName || "",
+      checkIn: quote.checkIn || "",
+      checkOut: quote.checkOut || "",
+      guests: String(booking.guests || ""),
+    },
     line_items: [
       {
         quantity: 1,

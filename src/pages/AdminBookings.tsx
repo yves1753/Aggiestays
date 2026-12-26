@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { adminListBookings, adminUpdateBooking, type Booking } from "@/lib/api";
 import { formatTzs, formatUsd } from "@/data/pricing";
@@ -28,6 +28,12 @@ export default function AdminBookingsPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (adminKey) load(adminKey);
+    // Load once when the saved admin key is present.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = (e: FormEvent) => {
     e.preventDefault();

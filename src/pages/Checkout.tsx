@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { APARTMENTS } from "@/data/apartments";
-import { formatTzs, formatUsd, quoteStay } from "@/data/pricing";
+import { formatTzs, formatUsd, localISODate, quoteStay } from "@/data/pricing";
 import {
   createCardCheckout,
   createCashBooking,
@@ -38,10 +38,15 @@ export default function CheckoutPage() {
   const [health, setHealth] = useState<PaymentsHealth | null>(null);
 
   const apt = APARTMENTS.find((a) => a.id === apartmentId);
+  const today = localISODate();
   const localQuote = useMemo(
     () => (apartmentId && checkIn && checkOut ? quoteStay(apartmentId, checkIn, checkOut) : null),
     [apartmentId, checkIn, checkOut],
   );
+
+  useEffect(() => {
+    if (paramId) setApartmentId(paramId);
+  }, [paramId]);
 
   useEffect(() => {
     fetchPaymentsHealth()
@@ -65,7 +70,11 @@ export default function CheckoutPage() {
       .catch((err: Error) => {
         if (!cancelled) {
           setQuote(null);
-          setError(err.message);
+          if (err.message.includes("Failed to fetch") || err.message.includes("Network")) {
+            setError("");
+          } else {
+            setError(err.message);
+          }
         }
       });
     return () => {
@@ -88,6 +97,18 @@ export default function CheckoutPage() {
     setError("");
     if (!apartmentId || !totals) {
       setError("Choose an apartment and valid dates.");
+      return;
+    }
+    if (health?.ok === false) {
+      setError("The payments server is not running. Start it with npm run dev.");
+      return;
+    }
+    if (method === "card" && health && !health.stripe) {
+      setError("Card payments need STRIPE_SECRET_KEY in .env.");
+      return;
+    }
+    if (method === "mobile_money" && health && !health.mobileMoney) {
+      setError("Mobile money needs FLW_SECRET_KEY in .env.");
       return;
     }
     setSubmitting(true);
@@ -145,22 +166,20 @@ export default function CheckoutPage() {
           </p>
         </div>
 
-        {health && (!health.stripe || !health.mobileMoney) && (
+        {health?.ok === false && (
+          <div className="mt-6 max-w-3xl rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm">
+            The payments server is not running. Keep <code>npm run dev</code> open, then refresh this page.
+          </div>
+        )}
+
+        {health?.ok && (!health.stripe || !health.mobileMoney) && (
           <div className="mt-6 max-w-3xl rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm leading-relaxed">
-            <p className="font-semibold">Online payments need API keys in <code>.env</code>.</p>
+            <p className="font-semibold">Card or mobile money keys are not loaded on this server yet.</p>
             <ul className="mt-2 list-disc pl-5 space-y-1 text-muted-foreground">
-              {!health.stripe && (
-                <li>
-                  Cards (USD): Stripe Dashboard → Developers → API keys → paste <code>STRIPE_SECRET_KEY</code>
-                </li>
-              )}
-              {!health.mobileMoney && (
-                <li>
-                  Mobile money (TZS): Flutterwave Dashboard → Settings → API → paste <code>FLW_SECRET_KEY</code>
-                </li>
-              )}
+              {!health.stripe && <li>Add <code>STRIPE_SECRET_KEY</code> locally in <code>.env</code>, or in Netlify → Site settings → Environment variables.</li>}
+              {!health.mobileMoney && <li>Add <code>FLW_SECRET_KEY</code> the same way, then restart or redeploy.</li>}
             </ul>
-            <p className="mt-2 text-muted-foreground">Restart <code>npm run dev</code> after saving. Cash bookings work without those keys.</p>
+            <p className="mt-2 text-muted-foreground">Cash bookings still work.</p>
           </div>
         )}
 
@@ -192,10 +211,10 @@ export default function CheckoutPage() {
               </label>
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label="Check-in">
-                  <input required type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="input" />
+                  <input required type="date" min={today} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="input" />
                 </Field>
                 <Field label="Check-out">
-                  <input required type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="input" />
+                  <input required type="date" min={checkIn || today} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="input" />
                 </Field>
               </div>
               <Field label="Guests">
@@ -236,8 +255,8 @@ export default function CheckoutPage() {
                   onMobileMoneyNumber={setMobileMoneyNumber}
                   mobileNetwork={mobileNetwork}
                   onMobileNetwork={setMobileNetwork}
-                  stripeReady={health?.stripe !== false}
-                  mobileReady={health?.mobileMoney !== false}
+                  stripeReady={health?.ok !== false && health?.stripe !== false}
+                  mobileReady={health?.ok !== false && health?.mobileMoney !== false}
                 />
               ) : (
                 <p className="text-sm text-muted-foreground">Add dates to see payment options.</p>

@@ -22,6 +22,7 @@ export function BookingBar() {
         <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">Check-in</label>
         <input
           type="date"
+          required
           value={checkIn}
           onChange={(e) => setCheckIn(e.target.value)}
           className="bg-transparent border-b border-border py-2 text-sm font-medium focus:outline-none focus:border-gold"
@@ -31,6 +32,8 @@ export function BookingBar() {
         <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">Check-out</label>
         <input
           type="date"
+          required
+          min={checkIn || undefined}
           value={checkOut}
           onChange={(e) => setCheckOut(e.target.value)}
           className="bg-transparent border-b border-border py-2 text-sm font-medium focus:outline-none focus:border-gold"

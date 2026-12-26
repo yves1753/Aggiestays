@@ -50,11 +50,22 @@ export type PaymentsHealth = {
   apartments: number;
 };
 
-export function fetchPaymentsHealth() {
-  return request<PaymentsHealth>("/api/health");
-}
-
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
+export async function fetchPaymentsHealth() {
+  const res = await fetch(`${API_BASE}/api/health`, {
+    headers: { Accept: "application/json" },
+  });
+  const type = res.headers.get("content-type") || "";
+  if (!res.ok || !type.includes("application/json")) {
+    throw new Error("Payments API unavailable");
+  }
+  const data = (await res.json()) as PaymentsHealth;
+  if (typeof data?.ok !== "boolean") {
+    throw new Error("Payments API unavailable");
+  }
+  return data;
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
