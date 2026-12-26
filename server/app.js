@@ -144,7 +144,7 @@ export function createApp() {
       if (!stripeConfigured()) {
         return res.status(503).json({
           error:
-            "Visa/Mastercard is not live yet. Add STRIPE_SECRET_KEY in Netlify Site settings → Environment variables (or local .env), then redeploy.",
+            "Card payment is temporarily unavailable. Please try mobile money or cash.",
         });
       }
       const parsed = parseStay(req.body);
@@ -195,7 +195,7 @@ export function createApp() {
       if (!flutterwaveConfigured()) {
         return res.status(503).json({
           error:
-            "Mobile money is not live yet. Add FLW_SECRET_KEY in Netlify Site settings → Environment variables (or local .env), then redeploy.",
+            "Mobile money is temporarily unavailable. Please try card or cash.",
         });
       }
       const parsed = parseStay(req.body);

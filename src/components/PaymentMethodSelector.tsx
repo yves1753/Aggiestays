@@ -38,8 +38,6 @@ export function PaymentMethodSelector({
   onMobileMoneyNumber,
   mobileNetwork,
   onMobileNetwork,
-  stripeReady = true,
-  mobileReady = true,
 }: {
   value: PaymentMethod;
   onChange: (method: PaymentMethod) => void;
@@ -49,8 +47,6 @@ export function PaymentMethodSelector({
   onMobileMoneyNumber: (value: string) => void;
   mobileNetwork: MobileNetwork;
   onMobileNetwork: (value: MobileNetwork) => void;
-  stripeReady?: boolean;
-  mobileReady?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -58,15 +54,12 @@ export function PaymentMethodSelector({
         {METHODS.map((method) => {
           const Icon = method.icon;
           const selected = value === method.id;
-          const ready =
-            method.id === "card" ? stripeReady : method.id === "mobile_money" ? mobileReady : true;
           return (
             <label
               key={method.id}
               className={
                 "flex items-start gap-4 rounded-2xl border p-4 cursor-pointer transition " +
-                (selected ? "border-gold bg-gold/5 shadow-soft" : "border-border/60 hover:border-gold/50") +
-                (ready ? "" : " opacity-70")
+                (selected ? "border-gold bg-gold/5 shadow-soft" : "border-border/60 hover:border-gold/50")
               }
             >
               <RadioGroupItem value={method.id} className="mt-1" />
@@ -76,13 +69,6 @@ export function PaymentMethodSelector({
                   {method.title}
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">{method.subtitle}</p>
-                {!ready && (
-                  <p className="text-xs text-destructive mt-1">
-                    {method.id === "card"
-                      ? "Add STRIPE_SECRET_KEY to .env, then restart the server."
-                      : "Add FLW_SECRET_KEY to .env, then restart the server."}
-                  </p>
-                )}
                 {method.id === "card" && (
                   <p className="text-sm font-semibold mt-2">{formatUsd(totalUsd)}</p>
                 )}

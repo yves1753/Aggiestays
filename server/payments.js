@@ -20,7 +20,7 @@ export function flutterwaveConfigured() {
 export async function createStripeCheckoutSession({ booking, quote, successUrl, cancelUrl }) {
   const stripe = stripeClient();
   if (!stripe) {
-    throw new Error("Card payments are not configured. Add STRIPE_SECRET_KEY to the server environment.");
+    throw new Error("Card payment is temporarily unavailable. Please try mobile money or cash.");
   }
 
   const session = await stripe.checkout.sessions.create({
@@ -87,7 +87,7 @@ export function toLocalTzPhone(msisdn) {
 export async function initiateFlutterwaveMobileMoney({ booking, quote, msisdn, network, clientIp }) {
   const secret = process.env.FLW_SECRET_KEY;
   if (!secret) {
-    throw new Error("Mobile money is not configured. Add FLW_SECRET_KEY to the server environment.");
+    throw new Error("Mobile money is temporarily unavailable. Please try card or cash.");
   }
 
   const body = {

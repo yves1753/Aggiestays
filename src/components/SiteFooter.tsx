@@ -18,8 +18,6 @@ export function SiteFooter() {
             <li><Link to="/apartments" className="hover:text-gold">Apartments</Link></li>
             <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
             <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
-            <li><Link to="/checkout" className="hover:text-gold">Checkout</Link></li>
-            <li><Link to="/admin" className="hover:text-gold">Manage bookings</Link></li>
           </ul>
         </div>
         <div>

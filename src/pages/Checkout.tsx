@@ -7,11 +7,9 @@ import {
   createCardCheckout,
   createCashBooking,
   createMobileCheckout,
-  fetchPaymentsHealth,
   fetchQuote,
   type MobileNetwork,
   type PaymentMethod,
-  type PaymentsHealth,
   type Quote,
 } from "@/lib/api";
 import { PaymentMethodSelector } from "@/components/PaymentMethodSelector";
@@ -35,7 +33,6 @@ export default function CheckoutPage() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [health, setHealth] = useState<PaymentsHealth | null>(null);
 
   const apt = APARTMENTS.find((a) => a.id === apartmentId);
   const today = localISODate();
@@ -47,12 +44,6 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (paramId) setApartmentId(paramId);
   }, [paramId]);
-
-  useEffect(() => {
-    fetchPaymentsHealth()
-      .then(setHealth)
-      .catch(() => setHealth({ ok: false, stripe: false, mobileMoney: false, apartments: 0 }));
-  }, []);
 
   useEffect(() => {
     if (!apartmentId || !checkIn || !checkOut) {
@@ -67,15 +58,8 @@ export default function CheckoutPage() {
           setError("");
         }
       })
-      .catch((err: Error) => {
-        if (!cancelled) {
-          setQuote(null);
-          if (err.message.includes("Failed to fetch") || err.message.includes("Network")) {
-            setError("");
-          } else {
-            setError(err.message);
-          }
-        }
+      .catch(() => {
+        if (!cancelled) setQuote(null);
       });
     return () => {
       cancelled = true;
@@ -97,18 +81,6 @@ export default function CheckoutPage() {
     setError("");
     if (!apartmentId || !totals) {
       setError("Choose an apartment and valid dates.");
-      return;
-    }
-    if (health?.ok === false) {
-      setError("The payments server is not running. Start it with npm run dev.");
-      return;
-    }
-    if (method === "card" && health && !health.stripe) {
-      setError("Card payments need STRIPE_SECRET_KEY in .env.");
-      return;
-    }
-    if (method === "mobile_money" && health && !health.mobileMoney) {
-      setError("Mobile money needs FLW_SECRET_KEY in .env.");
       return;
     }
     setSubmitting(true);
@@ -143,7 +115,7 @@ export default function CheckoutPage() {
       const result = await createCashBooking(payload);
       navigate(`/booking/${result.bookingId}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start checkout");
+      setError(err instanceof Error ? err.message : "Payment could not be completed. Please try again shortly.");
     } finally {
       setSubmitting(false);
     }
@@ -165,23 +137,6 @@ export default function CheckoutPage() {
             Pay with Visa or Mastercard in USD, Tanzania mobile money in TZS, or request a cash booking for confirmation before your stay.
           </p>
         </div>
-
-        {health?.ok === false && (
-          <div className="mt-6 max-w-3xl rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm">
-            The payments server is not running. Keep <code>npm run dev</code> open, then refresh this page.
-          </div>
-        )}
-
-        {health?.ok && (!health.stripe || !health.mobileMoney) && (
-          <div className="mt-6 max-w-3xl rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm leading-relaxed">
-            <p className="font-semibold">Card or mobile money keys are not loaded on this server yet.</p>
-            <ul className="mt-2 list-disc pl-5 space-y-1 text-muted-foreground">
-              {!health.stripe && <li>Add <code>STRIPE_SECRET_KEY</code> locally in <code>.env</code>, or in Netlify → Site settings → Environment variables.</li>}
-              {!health.mobileMoney && <li>Add <code>FLW_SECRET_KEY</code> the same way, then restart or redeploy.</li>}
-            </ul>
-            <p className="mt-2 text-muted-foreground">Cash bookings still work.</p>
-          </div>
-        )}
 
         {params.get("cancelled") === "1" && (
           <div className="mt-6 max-w-3xl rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm">
@@ -255,8 +210,6 @@ export default function CheckoutPage() {
                   onMobileMoneyNumber={setMobileMoneyNumber}
                   mobileNetwork={mobileNetwork}
                   onMobileNetwork={setMobileNetwork}
-                  stripeReady={health?.ok !== false && health?.stripe !== false}
-                  mobileReady={health?.ok !== false && health?.mobileMoney !== false}
                 />
               ) : (
                 <p className="text-sm text-muted-foreground">Add dates to see payment options.</p>
@@ -288,7 +241,7 @@ export default function CheckoutPage() {
                 {submitting ? "Processing…" : ctaLabel(method)}
               </button>
               <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
-                Card charges are processed by Stripe in USD. Mobile money is charged in Tanzanian shillings. Cash bookings are confirmed by Aggiestays before your stay.
+                Card payments are in USD. Mobile money is in Tanzanian shillings. Cash is confirmed before your stay.
               </p>
             </div>
           </aside>
