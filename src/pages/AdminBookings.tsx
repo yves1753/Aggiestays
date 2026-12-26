@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { adminListBookings, adminUpdateBooking, type Booking } from "@/lib/api";
 import { formatTzs, formatUsd } from "@/data/pricing";
 
@@ -51,9 +51,7 @@ export default function AdminBookingsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Manage bookings — Aggiestays</title>
-      </Helmet>
+      <Seo title="Manage bookings — Aggiestays" description="Host booking tools." path="/admin" noindex />
       <section className="container-luxe py-12">
         <h1 className="font-display text-4xl font-bold">Bookings</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">

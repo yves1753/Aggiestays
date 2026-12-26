@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://aggiestays.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://aggiestays.netlify.app/locations</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/gallery</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aggiestays.netlify.app/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/goba-lastanza</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/goba-lastanza-1br-pool</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/goba-lastanza-2br-duplex-pool</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/goba-lastanza-2br-luxury-pool</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/kijitonyama</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/sinza-mapambano</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/morocco-square</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aggiestays.netlify.app/apartments/moshi-town</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

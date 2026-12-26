@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
+import { apartmentJsonLd } from "@/lib/seo";
 import { useState } from "react";
 import { APARTMENTS, buildWhatsAppLink } from "@/data/apartments";
 import { MapPin, BedDouble, Wifi, Snowflake, Waves, Check, ArrowLeft } from "lucide-react";
@@ -104,10 +105,13 @@ export default function ApartmentDetail() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${apt.name} — Aggiestays`}</title>
-        <meta name="description" content={apt.description} />
-      </Helmet>
+      <Seo
+        title={`${apt.name} in ${apt.location} — Aggiestays`}
+        description={apt.description}
+        path={`/apartments/${apt.id}`}
+        image={apt.photos?.[0] || "/photos/goba-exterior.webp"}
+        jsonLd={apartmentJsonLd(apt)}
+      />
       <article className="container-luxe py-10 md:py-14">
         <Link to="/apartments" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-gold transition mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to apartments

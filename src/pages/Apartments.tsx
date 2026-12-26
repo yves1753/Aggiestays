@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { ApartmentGrid } from "@/components/ApartmentGrid";
 
 export default function ApartmentsPage() {
@@ -7,10 +7,11 @@ export default function ApartmentsPage() {
   const location = params.get("location") || "all";
   return (
     <>
-      <Helmet>
-        <title>Apartments — Aggiestays</title>
-        <meta name="description" content="Browse all luxury apartments across Dar es Salaam and Moshi. Filter by location." />
-      </Helmet>
+      <Seo
+        title="Apartments in Dar es Salaam & Moshi — Aggiestays"
+        description="Browse fully furnished luxury apartments across Dar es Salaam and Moshi. Filter by Goba Lastanza, Kijitonyama, Sinza, Morocco Square, or Moshi Town."
+        path="/apartments"
+      />
       <section className="container-luxe py-16">
         <div className="text-center mb-10">
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Stays</span>

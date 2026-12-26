@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ApartmentCard } from "@/components/ApartmentCard";
+import { Seo } from "@/components/Seo";
 import { LOCATIONS, APARTMENTS } from "@/data/apartments";
 import heroImg from "@/assets/hero-exterior.webp";
 import { Star, ShieldCheck, Wifi, Waves } from "lucide-react";
@@ -9,12 +9,12 @@ export default function Index() {
   const featured = APARTMENTS.slice(0, 3);
   return (
     <>
-      <Helmet>
-        <title>Aggiestays — Luxury Apartments in Dar es Salaam & Moshi</title>
-        <meta name="description" content="Book fully-furnished luxury apartments across Tanzania. Pools, AC, WiFi. Instant WhatsApp booking." />
-        <meta property="og:title" content="Aggiestays — Luxury Apartments in Tanzania" />
-        <meta property="og:image" content={heroImg} />
-      </Helmet>
+      <Seo
+        title="Aggiestays — Luxury Apartments in Dar es Salaam & Moshi"
+        description="Aggiestays is a luxury apartment rental company in Tanzania. Fully furnished stays in Dar es Salaam and Moshi, with WiFi, AC, and WhatsApp booking at +255 754 255 552."
+        path="/"
+        image="/photos/goba-exterior.webp"
+      />
 
       <section className="relative">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImg})` }} />
@@ -42,7 +42,18 @@ export default function Index() {
         </div>
       </section>
 
-      <section className="container-luxe pt-28 pb-20">
+      <section className="container-luxe pt-28 pb-12">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold">Luxury apartments in Tanzania</h2>
+          <p className="text-muted-foreground mt-4 leading-relaxed">
+            Aggiestays rents fully furnished apartments in Dar es Salaam and Moshi. Stay in Goba Lastanza, Kijitonyama,
+            Sinza Mapambano, Morocco Square, or Moshi Town — with WiFi, air conditioning, kitchens, and optional private pools.
+            Book by card, mobile money, or cash. WhatsApp +255 754 255 552.
+          </p>
+        </div>
+      </section>
+
+      <section className="container-luxe pt-16 pb-20">
         <div className="text-center mb-12">
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Locations</span>
           <h2 className="font-display text-4xl md:text-5xl font-bold mt-3">Find Your Stay</h2>

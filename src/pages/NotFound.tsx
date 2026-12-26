@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { Seo } from "@/components/Seo";
 
 export default function NotFound() {
   return (
+    <>
+    <Seo title="Page not found — Aggiestays" description="This page does not exist." path="/404" noindex />
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-display font-bold text-primary">404</h1>
@@ -16,5 +19,6 @@ export default function NotFound() {
         </div>
       </div>
     </div>
+    </>
   );
 }

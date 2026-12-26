@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { useNavigate } from "react-router-dom";
 import { buildWhatsAppLink, APARTMENTS } from "@/data/apartments";
 import { MessageCircle, Phone, MapPin } from "lucide-react";
@@ -43,10 +43,11 @@ export default function ContactPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Contact & Book — Aggiestays</title>
-        <meta name="description" content="Book your luxury Tanzanian apartment via WhatsApp at +255 754 255 552." />
-      </Helmet>
+      <Seo
+        title="Contact Aggiestays — Dar es Salaam & Moshi"
+        description="Contact Aggiestays in Dar es Salaam and Moshi. WhatsApp and phone +255 754 255 552. Book fully furnished apartments in Tanzania."
+        path="/contact"
+      />
       <section className="container-luxe py-16 grid gap-12 lg:grid-cols-2">
         <div>
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Get in touch</span>
@@ -80,7 +81,10 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">Locations</div>
-                <div className="font-semibold">Dar es Salaam · Moshi</div>
+                <div className="font-semibold">Dar es Salaam · Moshi, Tanzania</div>
+                <div className="text-sm text-muted-foreground mt-1">
+                  Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, Moshi Town
+                </div>
               </div>
             </div>
           </div>

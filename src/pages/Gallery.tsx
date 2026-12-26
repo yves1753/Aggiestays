@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Play } from "lucide-react";
 
 type MediaItem = { src: string; poster: string; title: string };
@@ -19,10 +19,11 @@ export default function GalleryPage() {
   const [active, setActive] = useState<string | null>(null);
   return (
     <>
-      <Helmet>
-        <title>Gallery — Aggiestays</title>
-        <meta name="description" content="Tour our luxury apartments through immersive video walkthroughs." />
-      </Helmet>
+      <Seo
+        title="Apartment Gallery — Aggiestays"
+        description="Video tours of Aggiestays luxury apartments in Dar es Salaam and Moshi, Tanzania."
+        path="/gallery"
+      />
       <section className="container-luxe py-16">
         <div className="text-center mb-12">
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Visual Tour</span>

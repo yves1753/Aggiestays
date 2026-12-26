@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { fetchBooking, syncStripeBooking, type Booking } from "@/lib/api";
 import { formatTzs, formatUsd } from "@/data/pricing";
@@ -44,9 +44,7 @@ export default function BookingStatusPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Booking — Aggiestays</title>
-      </Helmet>
+      <Seo title="Booking — Aggiestays" description="Your Aggiestays booking status." path="/booking" noindex />
       <section className="container-luxe py-16 max-w-2xl">
         {!booking && !error && <p className="text-muted-foreground">Loading your booking…</p>}
         {error && (

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { APARTMENTS } from "@/data/apartments";
 import { formatTzs, formatUsd, localISODate, quoteStay } from "@/data/pricing";
@@ -123,9 +123,7 @@ export default function CheckoutPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Checkout — Aggiestays</title>
-      </Helmet>
+      <Seo title="Checkout — Aggiestays" description="Complete your Aggiestays booking." path="/checkout" noindex />
       <section className="container-luxe py-10 md:py-14">
         <Link to={apt ? `/apartments/${apt.id}` : "/apartments"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-gold transition mb-6">
           <ArrowLeft className="w-4 h-4" /> Back

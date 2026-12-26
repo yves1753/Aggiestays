@@ -7,8 +7,8 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <div className="font-display text-2xl font-bold mb-3">Aggiestays</div>
           <p className="text-primary-foreground/70 max-w-sm text-sm leading-relaxed">
-            Premium fully-furnished apartments across Dar es Salaam and Moshi.
-            Book with Visa, Mastercard, mobile money, or cash — keys ready when you arrive.
+            Aggiestays — luxury fully furnished apartments in Dar es Salaam and Moshi, Tanzania.
+            Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, and Moshi Town.
           </p>
         </div>
         <div>
@@ -23,8 +23,8 @@ export function SiteFooter() {
         <div>
           <div className="text-sm font-semibold mb-3 text-gold">Contact</div>
           <ul className="space-y-2 text-sm text-primary-foreground/70">
-            <li>WhatsApp: <a className="hover:text-gold" href="https://wa.me/255754255552">+255 754 255 552</a></li>
-            <li>Tanzania · Dar es Salaam · Moshi</li>
+            <li>Phone / WhatsApp: <a className="hover:text-gold" href="https://wa.me/255754255552">+255 754 255 552</a></li>
+            <li>Dar es Salaam & Moshi, Tanzania</li>
           </ul>
         </div>
       </div>

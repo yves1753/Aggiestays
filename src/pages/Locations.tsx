@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { LOCATIONS, APARTMENTS } from "@/data/apartments";
 import { MapPin } from "lucide-react";
 
 export default function LocationsPage() {
   return (
     <>
-      <Helmet>
-        <title>Locations — Aggiestays</title>
-        <meta name="description" content="Apartments across Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, and Moshi Town." />
-      </Helmet>
+      <Seo
+        title="Locations in Dar es Salaam & Moshi — Aggiestays"
+        description="Aggiestays apartments in Goba Lastanza, Kijitonyama, Sinza Mapambano, Morocco Square, and Moshi Town, Tanzania."
+        path="/locations"
+      />
       <section className="container-luxe py-16">
         <div className="text-center mb-12">
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Neighborhoods</span>

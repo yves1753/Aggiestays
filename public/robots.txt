@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /checkout/
+Disallow: /admin
+Disallow: /booking
+Disallow: /booking/
+
+Sitemap: https://aggiestays.netlify.app/sitemap.xml
